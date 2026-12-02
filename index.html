@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braden Moore | Electrical Engineering Student</title>
+<meta name="description" content="Braden Moore: Electrical Engineering student at Itawamba Community College with hands-on HVAC, electrical, construction and manufacturing experience.">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --card: #ffffff;
+    --ink: #1c1f24;
+    --muted: #5d6470;
+    --line: #e3e1da;
+    --accent: #c2410c;
+    --accent-soft: #fdeee6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(247,246,242,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  nav .name { font-weight: 700; letter-spacing: -.01em; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: .95rem; }
+  nav a:hover { color: var(--accent); }
+  @media (max-width: 560px) { nav .links a:not(.cta) { display: none; } }
+
+  header { padding: 80px 0 56px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 12px; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; margin: 0 0 20px; letter-spacing: -.02em; }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 0 32px; }
+  .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 8px;
+    font-weight: 600; text-decoration: none; font-size: .98rem;
+    border: 2px solid var(--ink); color: var(--ink);
+  }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn:hover { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.5rem; margin: 0 0 24px; letter-spacing: -.01em; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .card h3 { margin: 0 0 12px; font-size: 1.05rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { background: var(--accent-soft); color: #7c2d12; padding: 4px 10px; border-radius: 999px; font-size: .85rem; }
+
+  .job { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .job:last-child { border-bottom: none; }
+  .job h3 { margin: 0; font-size: 1.08rem; }
+  .job .where { color: var(--muted); grid-column: 1; }
+  .job .when { color: var(--muted); font-size: .9rem; white-space: nowrap; grid-row: 1; grid-column: 2; }
+  .job ul { grid-column: 1 / -1; margin: 10px 0 0; padding-left: 20px; }
+  .job li { margin-bottom: 4px; }
+  @media (max-width: 560px) {
+    .job { grid-template-columns: 1fr; }
+    .job .when { grid-column: 1; grid-row: auto; }
+  }
+
+  .edu { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .edu .card p { margin: 0; color: var(--muted); }
+
+  .contact { text-align: center; padding: 64px 0; }
+  .contact p { color: var(--muted); margin: 0 0 24px; }
+  .contact .buttons { justify-content: center; }
+
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 24px 0 40px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="name">Braden Moore</span>
+    <span class="links">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact" class="cta">Contact</a>
+    </span>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Electrical Engineering Student · Fulton, MS</p>
+    <h1>Hands-on and ready to work.</h1>
+    <p class="lede">
+      I'm an Electrical Engineering student at Itawamba Community College with two years of HVAC and
+      appliance repair experience, plus work in construction, manufacturing and customer service.
+      I'm comfortable with tools, safe on a job site, and quick to take on responsibility.
+    </p>
+    <div class="buttons">
+      <a class="btn primary" href="resume.pdf" target="_blank">Download Resume</a>
+      <a class="btn" href="#contact">Get in Touch</a>
+    </div>
+  </header>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <h3>HVAC Technician Apprentice (Part-Time)</h3>
+      <span class="when">May 2024 – Present</span>
+      <span class="where">Barry Cole Electric and Refrigeration · Maben, MS</span>
+      <ul>
+        <li>Install and repair ductwork, air conditioning units and household appliances on residential and service jobs.</li>
+        <li>Use a wide range of hand and power tools while following safety procedures and keeping work areas organized.</li>
+        <li>Work part-time year-round, with extended hours during school breaks.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Team Member</h3>
+      <span class="when">Oct 2026 – Present</span>
+      <span class="where">Raising Cane's · Tupelo, MS</span>
+      <ul>
+        <li>Hired as a cashier and quickly trusted with more responsibility, often running an entire station alone during busy shifts.</li>
+        <li>Maintain and clean equipment, complete closing duties, and train new hires on procedures and safety standards.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>ITIRE Intern</h3>
+      <span class="when">Jun 2026 – Jul 2026</span>
+      <span class="where">Yokohama Tire · West Point, MS</span>
+      <ul>
+        <li>Worked with interns, managers and crew members to complete team goals in a tire manufacturing plant.</li>
+        <li>Delivered presentations to company leaders, team leads and supervisors.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Crew Worker</h3>
+      <span class="when">May 2026 – Jun 2026</span>
+      <span class="where">Southern Pool and Spa · Houston, MS</span>
+      <ul>
+        <li>Built, restored and maintained pools using hand and power tools.</li>
+        <li>Helped lead a crew and kept the job site safe.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Concessions Team Member</h3>
+      <span class="when">Aug 2024 – Jan 2025</span>
+      <span class="where">Ole Miss Concessions · Oxford, MS</span>
+      <ul>
+        <li>Served customers, handled payments and resolved issues during high-volume game days.</li>
+        <li>Tracked inventory and kept products stocked and organized.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="card">
+        <h3>Hands-On &amp; Technical</h3>
+        <div class="tags">
+          <span class="tag">HVAC install &amp; repair</span>
+          <span class="tag">Appliance repair</span>
+          <span class="tag">Ductwork</span>
+          <span class="tag">Basic electrical</span>
+          <span class="tag">Hand &amp; power tools</span>
+          <span class="tag">Pool construction</span>
+          <span class="tag">Equipment upkeep</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Customer Service</h3>
+        <div class="tags">
+          <span class="tag">Helping customers</span>
+          <span class="tag">Cash handling</span>
+          <span class="tag">Inventory tracking</span>
+          <span class="tag">Restocking</span>
+          <span class="tag">Organization</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Work Habits</h3>
+        <div class="tags">
+          <span class="tag">Job-site safety</span>
+          <span class="tag">Training new hires</span>
+          <span class="tag">Crew leadership</span>
+          <span class="tag">Works independently</span>
+          <span class="tag">Presenting to leadership</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education &amp; Certification</h2>
+    <div class="edu">
+      <div class="card">
+        <h3>Itawamba Community College</h3>
+        <p>Electrical Engineering · Current</p>
+      </div>
+      <div class="card">
+        <h3>Houston High School</h3>
+        <p>High School Diploma · 2026</p>
+      </div>
+      <div class="card">
+        <h3>American Red Cross</h3>
+        <p>First Aid / CPR / AED · 2026 – 2028</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Let's talk</h2>
+    <p>Available evenings and weekends around my class schedule, and open to discussing more hours.</p>
+    <div class="buttons">
+      <a class="btn primary" href="mailto:braden.moore008@gmail.com">braden.moore008@gmail.com</a>
+      <a class="btn" href="resume.pdf" target="_blank">Resume (PDF)</a>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Braden Moore</footer>
+
+</body>
+</html>
