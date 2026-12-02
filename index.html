@@ -3,236 +3,1154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Braden Moore | Electrical Engineering Student</title>
+<title>Braden Moore | Electrical Engineering Student &amp; HVAC Apprentice</title>
 <meta name="description" content="Braden Moore: Electrical Engineering student at Itawamba Community College with hands-on HVAC, electrical, construction and manufacturing experience.">
+<meta name="theme-color" content="#0a0b0e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Braden Moore | Electrical Engineering Student">
+<meta property="og:description" content="Hands-on Electrical Engineering student with HVAC, electrical, construction and manufacturing experience.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23ffc531'/><path d='M18 5 8 18h7l-1 9 10-13h-7l1-9z' fill='%230a0b0e'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
   :root {
-    --bg: #f7f6f2;
-    --card: #ffffff;
-    --ink: #1c1f24;
-    --muted: #5d6470;
-    --line: #e3e1da;
-    --accent: #c2410c;
-    --accent-soft: #fdeee6;
+    --bg: #0a0b0e;
+    --bg-2: #0e1014;
+    --surface: #13161b;
+    --surface-2: #1a1e25;
+    --line: rgba(255,255,255,.08);
+    --line-2: rgba(255,255,255,.15);
+    --text: #eef0f3;
+    --muted: #9ba3af;
+    --dim: #6b7280;
+    --volt: #ffc531;
+    --volt-2: #ff7a1a;
+    --grad: linear-gradient(100deg, #ffe066 0%, #ffb21f 45%, #ff7a1a 100%);
+    --radius: 20px;
+    --ease: cubic-bezier(.2,.7,.2,1);
+    --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.6;
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font-body); line-height: 1.65;
+    overflow-x: hidden; -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  ::selection { background: var(--volt); color: #111; }
+  :focus-visible { outline: 2px solid var(--volt); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  .ic { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ic.solid { fill: currentColor; stroke: none; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .mono { font-family: var(--font-mono); }
 
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(247,246,242,.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
+  /* film grain */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: .045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
-  nav .name { font-weight: 700; letter-spacing: -.01em; }
-  nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: .95rem; }
-  nav a:hover { color: var(--accent); }
-  @media (max-width: 560px) { nav .links a:not(.cta) { display: none; } }
 
-  header { padding: 80px 0 56px; }
-  .eyebrow { color: var(--accent); font-weight: 600; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 12px; }
-  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; margin: 0 0 20px; letter-spacing: -.02em; }
-  .lede { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 0 32px; }
-  .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  /* scroll progress */
+  .progress {
+    position: fixed; top: 0; left: 0; z-index: 70; height: 2px; width: 100%;
+    transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+    background: var(--grad); box-shadow: 0 0 12px rgba(255,180,40,.8);
+  }
+
+  /* ============ NAV ============ */
+  .nav { position: fixed; top: 14px; left: 0; right: 0; z-index: 60; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
+  .nav-inner {
+    pointer-events: auto; display: flex; align-items: center; gap: 4px;
+    padding: 6px; border-radius: 999px;
+    background: rgba(18,20,25,.62); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
+    box-shadow: 0 12px 34px -12px rgba(0,0,0,.7);
+  }
+  .logo {
+    display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--grad); color: #15110a; text-decoration: none;
+    font: 700 .86rem/1 var(--font-display); letter-spacing: -.02em; margin-right: 6px;
+  }
+  .nav-links { display: flex; gap: 2px; }
+  .nav-links a {
+    padding: 8px 15px; border-radius: 999px; color: var(--muted); text-decoration: none;
+    font-size: .9rem; font-weight: 500; transition: color .2s, background .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.active { color: var(--text); background: rgba(255,255,255,.08); }
+  .nav-cta {
+    margin-left: 6px; display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 999px; background: var(--text); color: #111;
+    font-weight: 600; font-size: .88rem; text-decoration: none; transition: background .2s, transform .2s;
+  }
+  .nav-cta:hover { background: var(--volt); transform: translateY(-1px); }
+  .menu-btn {
+    display: none; place-items: center; width: 40px; height: 40px; margin-left: 4px;
+    border-radius: 50%; border: 0; background: rgba(255,255,255,.07); color: var(--text);
+    font-size: 18px; cursor: pointer;
+  }
+  .mobile-menu {
+    position: absolute; top: calc(100% + 10px); left: 16px; right: 16px;
+    display: grid; gap: 4px; padding: 10px; border-radius: 20px;
+    background: rgba(18,20,25,.94); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .25s, transform .25s;
+  }
+  .mobile-menu a { padding: 14px 16px; border-radius: 12px; text-decoration: none; font-weight: 600; }
+  .mobile-menu a:hover, .mobile-menu a.active { background: rgba(255,255,255,.07); }
+  .nav.open .mobile-menu { opacity: 1; transform: none; pointer-events: auto; }
+  @media (min-width: 761px) { .mobile-menu { display: none; } }
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .menu-btn { display: grid; }
+    .nav { justify-content: flex-end; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    min-height: 100vh; min-height: 100svh; display: flex; align-items: center;
+    padding: 130px 0 110px;
+  }
+  .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 25%, transparent 100%);
+            mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 25%, transparent 100%);
+  }
+  .spot-bg { position: absolute; inset: 0; background: radial-gradient(560px circle at var(--mx, 72%) var(--my, 35%), rgba(255,190,50,.11), transparent 60%); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); }
+  .blob.b1 { width: 560px; height: 560px; right: -140px; top: -120px; background: radial-gradient(circle, rgba(255,170,30,.30), transparent 65%); }
+  .blob.b2 { width: 480px; height: 480px; left: -180px; bottom: -200px; background: radial-gradient(circle, rgba(255,110,20,.20), transparent 65%); }
+  .circuit {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    -webkit-mask-image: radial-gradient(ellipse 95% 85% at 50% 50%, #000 45%, transparent 100%);
+            mask-image: radial-gradient(ellipse 95% 85% at 50% 50%, #000 45%, transparent 100%);
+  }
+  .circuit .trace { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 1.5; }
+  .circuit .pad { fill: var(--bg); stroke: rgba(255,255,255,.18); stroke-width: 1.5; }
+  .circuit .pulse {
+    fill: none; stroke: var(--volt); stroke-width: 2.2; stroke-linecap: round;
+    stroke-dasharray: 7 93; stroke-dashoffset: 100; animation: current 5s linear infinite;
+  }
+  @keyframes current { to { stroke-dashoffset: 0; } }
+
+  .hero-grid { display: grid; grid-template-columns: 1.25fr .9fr; gap: 70px; align-items: center; }
+  .status {
+    display: inline-flex; align-items: center; gap: 10px; padding: 8px 15px 8px 12px;
+    border: 1px solid var(--line-2); border-radius: 999px; background: rgba(255,255,255,.03);
+    font: 500 .74rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; animation: ping 2s infinite; }
+  @keyframes ping {
+    0% { box-shadow: 0 0 0 0 rgba(52,211,153,.6); }
+    70% { box-shadow: 0 0 0 10px rgba(52,211,153,0); }
+    100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(3.6rem, 9.5vw, 7.4rem); line-height: .9; letter-spacing: -.05em;
+    margin: 28px 0 24px;
+  }
+  .hero h1 .l2 { display: block; width: fit-content; padding-right: .06em; }
+  .typer {
+    display: flex; align-items: center; gap: 10px; min-height: 1.7em; margin: 0 0 22px;
+    font-family: var(--font-mono); font-size: clamp(.95rem, 1.6vw, 1.12rem); color: var(--text);
+  }
+  .typer .prompt { color: var(--volt); }
+  .caret { display: inline-block; width: .55em; height: 1.15em; margin-left: -6px; background: var(--volt); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .lede { font-size: 1.1rem; color: var(--muted); max-width: 540px; margin: 0 0 36px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
   .btn {
-    display: inline-block; padding: 12px 22px; border-radius: 8px;
-    font-weight: 600; text-decoration: none; font-size: .98rem;
-    border: 2px solid var(--ink); color: var(--ink);
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 12px;
+    font: 600 .98rem/1 var(--font-body); text-decoration: none; cursor: pointer;
+    color: var(--text); background: rgba(255,255,255,.04); border: 1px solid var(--line-2);
+    transition: transform .25s var(--ease), border-color .25s, background .25s, box-shadow .25s;
   }
-  .btn.primary { background: var(--ink); color: #fff; }
-  .btn:hover { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.32); background: rgba(255,255,255,.07); }
+  .btn-primary { background: var(--grad); color: #15110a; border: 0; box-shadow: 0 12px 30px -10px rgba(255,160,30,.6); }
+  .btn-primary:hover { background: var(--grad); box-shadow: 0 18px 40px -10px rgba(255,160,30,.85); }
 
-  section { padding: 48px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 1.5rem; margin: 0 0 24px; letter-spacing: -.01em; }
+  @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  .portrait { position: relative; justify-self: center; width: min(100%, 410px); }
+  .frame {
+    position: relative; padding: 2px; border-radius: 30px;
+    background: conic-gradient(from var(--angle), #ffe066, #ff7a1a 18%, rgba(255,255,255,.06) 32%, rgba(255,255,255,.06) 68%, #ffb21f 85%, #ffe066);
+    animation: spin 7s linear infinite;
+  }
+  .frame::before {
+    content: ""; position: absolute; inset: 10px; z-index: -1; border-radius: 30px;
+    background: conic-gradient(from var(--angle), #ffb21f, #ff7a1a 20%, transparent 35%, transparent 65%, #ffb21f);
+    filter: blur(34px); opacity: .55; animation: spin 7s linear infinite;
+  }
+  @keyframes spin { to { --angle: 360deg; } }
+  .frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; background: var(--surface); }
+  .chip {
+    position: absolute; display: flex; align-items: center; gap: 11px; padding: 10px 16px 10px 10px;
+    border-radius: 16px; background: rgba(19,22,27,.78); border: 1px solid var(--line-2);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    font: 700 .95rem/1.2 var(--font-display); white-space: nowrap;
+    box-shadow: 0 16px 34px -12px rgba(0,0,0,.75); animation: float 6s ease-in-out infinite;
+  }
+  .chip small { display: block; font: 500 .66rem/1.3 var(--font-mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .chip-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,197,49,.13); color: var(--volt); font-size: 17px; }
+  .chip.c1 { top: 9%; left: -15%; }
+  .chip.c2 { top: 47%; right: -13%; animation-delay: -2s; }
+  .chip.c3 { bottom: 8%; left: -9%; animation-delay: -4s; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
-  .card h3 { margin: 0 0 12px; font-size: 1.05rem; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag { background: var(--accent-soft); color: #7c2d12; padding: 4px 10px; border-radius: 999px; font-size: .85rem; }
+  .scroll-cue {
+    position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    font: 500 .66rem/1 var(--font-mono); letter-spacing: .25em; text-transform: uppercase; color: var(--dim); text-decoration: none;
+  }
+  .scroll-cue i { width: 1px; height: 38px; background: linear-gradient(var(--volt), transparent); transform-origin: top; animation: cue 2.2s var(--ease) infinite; }
+  @keyframes cue { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 
-  .job { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-  .job:last-child { border-bottom: none; }
-  .job h3 { margin: 0; font-size: 1.08rem; }
-  .job .where { color: var(--muted); grid-column: 1; }
-  .job .when { color: var(--muted); font-size: .9rem; white-space: nowrap; grid-row: 1; grid-column: 2; }
-  .job ul { grid-column: 1 / -1; margin: 10px 0 0; padding-left: 20px; }
-  .job li { margin-bottom: 4px; }
+  .rise { animation: rise 1s var(--ease) both; animation-delay: var(--d, 0s); }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 960px) {
+    .hero { padding: 120px 0 90px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 64px; }
+    .portrait { width: min(80%, 360px); }
+    .chip.c1 { left: -10%; } .chip.c2 { right: -10%; } .chip.c3 { left: -6%; }
+    .scroll-cue { display: none; }
+  }
+  @media (max-width: 480px) {
+    .portrait { width: 84%; }
+    .chip { font-size: .8rem; padding: 7px 11px 7px 7px; gap: 8px; }
+    .chip-ic { width: 26px; height: 26px; font-size: 13px; border-radius: 8px; }
+    .chip.c2 { display: none; }
+    .chip.c1 { top: auto; bottom: 19%; left: auto; right: -9%; }
+    .chip.c3 { bottom: 5%; left: -9%; }
+  }
+
+  /* ============ STATS ============ */
+  .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); }
+  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 34px 26px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat b { display: block; width: fit-content; font: 700 clamp(2.3rem, 4vw, 3.1rem)/1 var(--font-display); letter-spacing: -.04em; }
+  .stat span { display: block; margin-top: 10px; color: var(--muted); font-size: .92rem; }
+  @media (max-width: 760px) {
+    .stats .wrap { grid-template-columns: repeat(2, 1fr); }
+    .stat { padding: 26px 18px; }
+    .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+
+  /* ============ MARQUEE ============ */
+  .marquee { position: relative; overflow: hidden; padding: 74px 0; }
+  .tape { overflow: hidden; }
+  .tape-front {
+    position: relative; z-index: 2; margin: 0 -80px; transform: rotate(-2.5deg);
+    background: var(--grad); box-shadow: 0 22px 50px -22px rgba(255,150,30,.6);
+  }
+  .tape-back {
+    position: absolute; left: -80px; right: -80px; top: 50%; transform: translateY(-50%) rotate(3deg);
+    background: var(--surface-2); border-block: 1px solid var(--line-2);
+  }
+  .track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+  .track.reverse { animation-direction: reverse; animation-duration: 50s; }
+  .track span {
+    display: inline-flex; align-items: center; gap: 26px; padding: 17px 13px; white-space: nowrap;
+    font: 700 1.2rem/1 var(--font-display); text-transform: uppercase; letter-spacing: .01em; color: #17120a;
+  }
+  .track span::after { content: ""; width: 9px; height: 9px; background: currentColor; transform: rotate(45deg); opacity: .55; }
+  .tape-back .track span { color: var(--muted); font: 500 .92rem/1 var(--font-mono); padding: 15px 13px; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ============ SECTIONS ============ */
+  .sec { position: relative; padding: 120px 0; }
+  .sec::before {
+    content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: min(640px, 80%); height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,197,49,.4), transparent);
+  }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap; margin-bottom: 64px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px;
+    font: 500 .78rem/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--volt);
+  }
+  .kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+  h2 { font: 700 clamp(2.3rem, 5.2vw, 3.8rem)/1 var(--font-display); letter-spacing: -.04em; margin: 0; }
+  .sec-sub { color: var(--muted); max-width: 360px; margin: 0; }
+
+  /* cards + spotlight */
+  .card {
+    position: relative; border-radius: var(--radius); border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012));
+    transition: border-color .3s, transform .35s var(--ease);
+  }
+  .card:hover { border-color: var(--line-2); }
+  .spot { --x: 50%; --y: 50%; }
+  .spot::before, .spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; }
+  .spot::before {
+    padding: 1px;
+    background: radial-gradient(380px circle at var(--x) var(--y), rgba(255,197,49,.85), transparent 45%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .spot::after { background: radial-gradient(460px circle at var(--x) var(--y), rgba(255,197,49,.07), transparent 50%); }
+  .spot:hover::before, .spot:hover::after { opacity: 1; }
+  .spot > * { position: relative; z-index: 1; }
+
+  /* reveal on scroll */
+  .js .reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* ============ EXPERIENCE TIMELINE ============ */
+  .timeline { position: relative; display: grid; gap: 22px; --fill: 0; }
+  .tl-line { position: absolute; left: 200px; top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: var(--line); }
+  .tl-fill {
+    position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--fill) * 100%); border-radius: 2px;
+    background: linear-gradient(var(--volt), var(--volt-2)); box-shadow: 0 0 14px rgba(255,180,40,.85);
+  }
+  .tl-item { position: relative; display: grid; grid-template-columns: 200px 1fr; }
+  .tl-date {
+    padding: 28px 38px 0 0; text-align: right;
+    font: 500 .8rem/1.6 var(--font-mono); color: var(--muted); letter-spacing: .02em;
+  }
+  .tl-node {
+    position: absolute; left: 201px; top: 31px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--line-2); transition: background .4s, border-color .4s, box-shadow .4s;
+  }
+  .tl-item.lit .tl-node { background: var(--volt); border-color: var(--volt); box-shadow: 0 0 0 5px rgba(255,197,49,.15), 0 0 20px rgba(255,197,49,.85); }
+  .now {
+    display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 4px 10px; border-radius: 999px;
+    font: 600 .68rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+    color: #6ee7b7; background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.25);
+  }
+  .now i { width: 6px; height: 6px; border-radius: 50%; background: #34d399; animation: ping 2s infinite; }
+  .tl-card { margin-left: 40px; padding: 26px 30px; }
+  .tl-item:hover .tl-card { transform: translateX(4px); }
+  .tl-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .tl-card h3 { margin: 0; font: 700 1.3rem/1.25 var(--font-display); letter-spacing: -.02em; }
+  .type { font: 500 .7rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px 9px; border: 1px solid var(--line-2); border-radius: 999px; }
+  .tl-org { margin: 6px 0 0; color: var(--volt); font-weight: 600; font-size: .95rem; }
+  .tl-org span { color: var(--muted); font-weight: 400; }
+  .tl-card ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .tl-card li { position: relative; padding-left: 20px; color: #b7bdc6; font-size: .97rem; }
+  .tl-card li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 2px; background: var(--volt); border-radius: 2px; }
+  @media (max-width: 760px) {
+    .tl-line { left: 7px; }
+    .tl-node { left: 8px; top: 3px; }
+    .tl-item { grid-template-columns: 1fr; padding-left: 34px; }
+    .tl-date { text-align: left; padding: 0 0 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .now { margin-top: 0; }
+    .tl-card { margin-left: 0; padding: 22px; }
+    .tl-item:hover .tl-card { transform: none; }
+  }
+
+  /* ============ WORK / CASE STUDIES ============ */
+  #work { background: radial-gradient(900px 500px at 85% 0%, rgba(255,170,30,.06), transparent 70%); }
+  .cases { display: grid; gap: 130px; }
+  .case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 60px; align-items: center; }
+  .case.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .case.flip .case-text { order: 2; }
+  .case-num {
+    font: 700 5.6rem/1 var(--font-display); letter-spacing: -.05em; margin-bottom: 14px;
+    color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.2);
+  }
+  .label {
+    display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px;
+    font: 500 .72rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+    color: var(--volt); border: 1px solid rgba(255,197,49,.3); background: rgba(255,197,49,.06);
+  }
+  .case h3 { font: 700 clamp(1.7rem, 2.7vw, 2.2rem)/1.12 var(--font-display); letter-spacing: -.03em; margin: 18px 0 14px; }
+  .case p { color: var(--muted); margin: 0 0 24px; font-size: 1.03rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .pills li { font-size: .82rem; padding: 6px 13px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid var(--line); color: #d0d4db; }
+
+  .mosaic { display: grid; gap: 10px; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(110px, 14vw, 186px); }
+  .mosaic .tile:first-child { grid-column: span 2; grid-row: span 2; }
+  .m-5 { grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(130px, 16vw, 205px); }
+  .m-4 .tile:first-child { grid-row: span 3; }
+  .m-1 { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .m-1 .tile:first-child { grid-column: auto; grid-row: auto; aspect-ratio: 16 / 11; }
+  .tile {
+    position: relative; padding: 0; border: 0; border-radius: 16px; overflow: hidden; isolation: isolate;
+    background: var(--surface); cursor: zoom-in;
+  }
+  .tile img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.92); transition: transform .8s var(--ease), filter .5s; }
+  .tile::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); pointer-events: none; }
+  .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,.55)); opacity: 0; transition: opacity .4s; pointer-events: none; }
+  .tile:hover img { transform: scale(1.06); filter: saturate(1.06); }
+  .tile:hover::after { opacity: 1; }
+  .tile.fit { background: #07080a; }
+  .tile.fit img { object-fit: contain; }
+  .tile.fit:hover img { transform: scale(1.02); }
+  .zoom {
+    position: absolute; right: 10px; bottom: 10px; z-index: 2; display: grid; place-items: center;
+    width: 34px; height: 34px; border-radius: 50%; color: #fff; font-size: 15px;
+    background: rgba(10,11,14,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s;
+  }
+  .tile:hover .zoom, .tile:focus-visible .zoom { opacity: 1; transform: none; }
+  @media (max-width: 900px) {
+    .cases { gap: 90px; }
+    .case, .case.flip { grid-template-columns: 1fr; gap: 30px; }
+    .case.flip .case-text { order: 0; }
+    .case-num { font-size: 4.2rem; }
+  }
   @media (max-width: 560px) {
-    .job { grid-template-columns: 1fr; }
-    .job .when { grid-column: 1; grid-row: auto; }
+    .mosaic { grid-auto-rows: 112px; gap: 8px; }
+    .m-5 { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+    .tile { border-radius: 12px; }
+    .zoom { opacity: 1; transform: none; width: 28px; height: 28px; font-size: 12px; }
   }
 
-  .edu { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .edu .card p { margin: 0; color: var(--muted); }
+  /* ============ SKILLS BENTO ============ */
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .bento .card { padding: 32px; overflow: hidden; }
+  .b-wide { grid-column: span 2; }
+  .b-icon {
+    display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 24px; border-radius: 14px;
+    color: var(--volt); font-size: 22px; background: rgba(255,197,49,.1); border: 1px solid rgba(255,197,49,.25);
+    box-shadow: 0 0 34px -6px rgba(255,197,49,.35);
+  }
+  .bento h3 { font: 700 1.4rem/1.2 var(--font-display); letter-spacing: -.02em; margin: 0 0 8px; }
+  .bento p { color: var(--muted); margin: 0 0 22px; font-size: .97rem; max-width: 520px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-size: .83rem; padding: 6px 12px; border-radius: 999px; color: #d5d9df; background: rgba(255,255,255,.05); border: 1px solid var(--line); transition: border-color .3s; }
+  .card:hover .tag { border-color: rgba(255,197,49,.28); }
+  @media (max-width: 900px) { .bento { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .bento { grid-template-columns: 1fr; } .b-wide { grid-column: auto; } .bento .card { padding: 26px; } }
 
-  .contact { text-align: center; padding: 64px 0; }
-  .contact p { color: var(--muted); margin: 0 0 24px; }
-  .contact .buttons { justify-content: center; }
+  /* ============ EDUCATION ============ */
+  .edu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .edu-card { padding: 28px; }
+  .edu-card .b-icon { margin-bottom: 20px; }
+  .edu-when { font: 500 .72rem/1 var(--font-mono); color: var(--volt); letter-spacing: .1em; text-transform: uppercase; }
+  .edu-card h3 { font: 700 1.2rem/1.25 var(--font-display); letter-spacing: -.02em; margin: 10px 0 6px; }
+  .edu-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  @media (max-width: 860px) { .edu { grid-template-columns: 1fr; } }
 
-  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 24px 0 40px; }
+  /* ============ ABOUT ============ */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .polaroids { position: relative; aspect-ratio: 1 / 1.08; }
+  .polaroid {
+    position: absolute; padding: 10px 10px 40px; border: 0; border-radius: 6px; cursor: zoom-in;
+    background: #f3f0e8; box-shadow: 0 34px 60px -24px rgba(0,0,0,.85), 0 0 0 1px rgba(0,0,0,.25);
+    transition: transform .6s var(--ease), box-shadow .6s;
+  }
+  .polaroid img { width: 100%; height: auto; border-radius: 2px; }
+  .polaroid span { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font: 500 .78rem/1 var(--font-mono); color: #4a4f57; letter-spacing: .04em; }
+  .p1 { width: 74%; left: 0; top: 7%; transform: rotate(-5deg); }
+  .p2 { width: 40%; right: 2%; top: 24%; transform: rotate(6deg); z-index: 2; }
+  .polaroid:hover { transform: rotate(0) scale(1.03); z-index: 3; box-shadow: 0 44px 70px -24px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.25); }
+  .about-text p { color: #b7bdc6; margin: 0 0 18px; font-size: 1.05rem; }
+  .about-text h2 { margin-bottom: 26px; }
+  .about-text .pills { margin-top: 28px; }
+  .pills .pin { display: inline-flex; align-items: center; gap: 7px; }
+  @media (max-width: 900px) { .about { grid-template-columns: 1fr; gap: 50px; } .polaroids { max-width: 520px; width: 100%; margin: 0 auto; } }
+
+  /* ============ CONTACT ============ */
+  .contact { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding: 150px 0 140px; }
+  .contact .grid-bg { z-index: -1; -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 100%, #000 10%, transparent 80%); mask-image: radial-gradient(ellipse 60% 70% at 50% 100%, #000 10%, transparent 80%); }
+  .contact-glow { position: absolute; z-index: -1; left: 50%; bottom: -320px; width: 900px; height: 600px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255,170,30,.28), transparent); filter: blur(30px); }
+  .contact .kicker { justify-content: center; }
+  .contact h2 { font-size: clamp(3rem, 9vw, 6.4rem); line-height: .95; margin-bottom: 24px; }
+  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 38px; font-size: 1.08rem; }
+  .contact .btns { justify-content: center; }
+  .email-line { margin-top: 26px !important; font: 500 .85rem/1 var(--font-mono) !important; color: var(--dim) !important; letter-spacing: .04em; }
+
+  footer {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    max-width: 1160px; margin: 0 auto; padding: 28px; border-top: 1px solid var(--line);
+    color: var(--dim); font-size: .85rem;
+  }
+  footer a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  footer a:hover { color: var(--volt); }
+
+  /* ============ LIGHTBOX ============ */
+  .lb {
+    position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center;
+    padding: 70px 90px; background: rgba(6,7,9,.9);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+  }
+  .lb.open { opacity: 1; visibility: visible; }
+  .lb-fig { margin: 0; display: flex; flex-direction: column; align-items: center; max-width: 100%; }
+  .lb img { max-width: 100%; max-height: calc(100vh - 180px); border-radius: 12px; box-shadow: 0 30px 80px -20px #000; transform: scale(.96); transition: transform .4s var(--ease); }
+  .lb.open img { transform: none; }
+  .lb figcaption { display: flex; gap: 18px; align-items: baseline; justify-content: center; flex-wrap: wrap; margin-top: 16px; color: #e6e7ea; font-size: .97rem; text-align: center; }
+  #lb-count { color: var(--volt); font: 500 .8rem/1 var(--font-mono); letter-spacing: .08em; }
+  .lb-btn {
+    position: absolute; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%;
+    border: 1px solid var(--line-2); background: rgba(255,255,255,.06); color: #fff; font-size: 22px; cursor: pointer;
+    transition: background .2s, border-color .2s;
+  }
+  .lb-btn:hover { background: rgba(255,197,49,.15); border-color: rgba(255,197,49,.5); }
+  .lb-close { top: 18px; right: 18px; }
+  .lb-prev { left: 22px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 22px; top: 50%; transform: translateY(-50%); }
+  .lb.single .lb-prev, .lb.single .lb-next { display: none; }
+  @media (max-width: 700px) {
+    .lb { padding: 70px 14px 100px; }
+    .lb img { max-height: calc(100vh - 230px); }
+    .lb-prev, .lb-next { top: auto; bottom: 26px; transform: none; }
+    .lb-prev { left: calc(50% - 62px); } .lb-next { right: calc(50% - 62px); }
+  }
+
+  /* ============ REDUCED MOTION ============ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
 </style>
 </head>
-<body>
+<body id="top">
 
-<nav>
-  <div class="wrap">
-    <span class="name">Braden Moore</span>
-    <span class="links">
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17"/><path d="m4 6 8-4 8 4"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+  <symbol id="i-ur" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+</svg>
+
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" aria-label="Main">
+  <div class="nav-inner">
+    <a class="logo" href="#top" aria-label="Back to top">BM</a>
+    <div class="nav-links">
       <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
       <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#contact" class="cta">Contact</a>
-    </span>
+      <a href="#about">About</a>
+    </div>
+    <a class="nav-cta" href="#contact">Contact <svg class="ic"><use href="#i-ur"/></svg></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="mobile-menu">
+    <a href="#experience">Experience</a>
+    <a href="#work">Work in Action</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
   </div>
 </nav>
 
-<main class="wrap">
-  <header>
-    <p class="eyebrow">Electrical Engineering Student · Fulton, MS</p>
-    <h1>Hands-on and ready to work.</h1>
-    <p class="lede">
-      I'm an Electrical Engineering student at Itawamba Community College with two years of HVAC and
-      appliance repair experience, plus work in construction, manufacturing and customer service.
-      I'm comfortable with tools, safe on a job site, and quick to take on responsibility.
-    </p>
-    <div class="buttons">
-      <a class="btn primary" href="resume.pdf" target="_blank">Download Resume</a>
-      <a class="btn" href="#contact">Get in Touch</a>
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="grid-bg"></div>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <svg class="circuit" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g>
+        <path class="trace" d="M0 170H250l40 40h230"/>
+        <path class="trace" d="M1440 130H1160l-40 40H980"/>
+        <path class="trace" d="M0 690H190l50-50h200"/>
+        <path class="trace" d="M1440 770H1230l-50 50H920"/>
+        <path class="trace" d="M700 0v70l40 40v100"/>
+        <path class="trace" d="M1320 900v-90l-40-40h-150"/>
+        <path class="trace" d="M100 0v110l40 40v130"/>
+        <path class="trace" d="M560 900v-60l40-40h120"/>
+      </g>
+      <g>
+        <circle class="pad" cx="520" cy="210" r="5"/>
+        <circle class="pad" cx="980" cy="170" r="5"/>
+        <circle class="pad" cx="440" cy="640" r="5"/>
+        <circle class="pad" cx="920" cy="820" r="5"/>
+        <circle class="pad" cx="740" cy="210" r="5"/>
+        <circle class="pad" cx="1130" cy="770" r="5"/>
+        <circle class="pad" cx="140" cy="280" r="5"/>
+        <circle class="pad" cx="720" cy="800" r="5"/>
+      </g>
+      <g filter="url(#glow)">
+        <path class="pulse" pathLength="100" d="M0 170H250l40 40h230" style="animation-duration:5.5s"/>
+        <path class="pulse" pathLength="100" d="M1440 130H1160l-40 40H980" style="animation-duration:6.5s;animation-delay:-2s"/>
+        <path class="pulse" pathLength="100" d="M0 690H190l50-50h200" style="animation-duration:6s;animation-delay:-4s"/>
+        <path class="pulse" pathLength="100" d="M1440 770H1230l-50 50H920" style="animation-duration:7s;animation-delay:-1s"/>
+        <path class="pulse" pathLength="100" d="M700 0v70l40 40v100" style="animation-duration:4.5s;animation-delay:-3s"/>
+        <path class="pulse" pathLength="100" d="M1320 900v-90l-40-40h-150" style="animation-duration:5s;animation-delay:-2.5s"/>
+        <path class="pulse" pathLength="100" d="M100 0v110l40 40v130" style="animation-duration:5.8s;animation-delay:-.5s"/>
+        <path class="pulse" pathLength="100" d="M560 900v-60l40-40h120" style="animation-duration:4.8s;animation-delay:-3.6s"/>
+      </g>
+    </svg>
+    <div class="spot-bg"></div>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div>
+      <span class="status rise"><span class="dot"></span>Available for work · Fulton, MS</span>
+      <h1 class="rise" style="--d:.08s">Braden<span class="l2 grad">Moore.</span></h1>
+      <p class="typer rise" style="--d:.16s" aria-label="Electrical Engineering Student, HVAC Technician Apprentice, Hands-On Problem Solver, C++ and JavaScript Coder">
+        <span class="prompt" aria-hidden="true">&gt;</span><span id="typed" aria-hidden="true">Electrical Engineering Student</span><span class="caret" aria-hidden="true"></span>
+      </p>
+      <p class="lede rise" style="--d:.24s">
+        I'm an Electrical Engineering student at Itawamba Community College with two years of HVAC and
+        appliance repair experience, plus construction, manufacturing and customer service work.
+        I'm comfortable with tools, safe on a job site, and quick to take on responsibility.
+      </p>
+      <div class="btns rise" style="--d:.32s">
+        <a class="btn btn-primary" href="#experience">View my experience <svg class="ic"><use href="#i-down"/></svg></a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-download"/></svg> Download resume</a>
+      </div>
     </div>
-  </header>
 
-  <section id="experience">
-    <h2>Experience</h2>
-
-    <div class="job">
-      <h3>HVAC Technician Apprentice (Part-Time)</h3>
-      <span class="when">May 2024 – Present</span>
-      <span class="where">Barry Cole Electric and Refrigeration · Maben, MS</span>
-      <ul>
-        <li>Install and repair ductwork, air conditioning units and household appliances on residential and service jobs.</li>
-        <li>Use a wide range of hand and power tools while following safety procedures and keeping work areas organized.</li>
-        <li>Work part-time year-round, with extended hours during school breaks.</li>
-      </ul>
+    <div class="portrait rise" style="--d:.2s">
+      <div class="frame">
+        <img src="images/headshot-portrait.jpg" alt="Braden Moore" fetchpriority="high">
+      </div>
+      <div class="chip c1"><span class="chip-ic"><svg class="ic solid"><use href="#i-bolt"/></svg></span><span><small>HVAC experience</small>2+ years</span></div>
+      <div class="chip c2"><span class="chip-ic"><svg class="ic"><use href="#i-factory"/></svg></span><span><small>Manufacturing intern</small>Yokohama Tire</span></div>
+      <div class="chip c3"><span class="chip-ic"><svg class="ic"><use href="#i-cap"/></svg></span><span><small>Itawamba CC</small>Electrical Eng.</span></div>
     </div>
+  </div>
 
-    <div class="job">
-      <h3>Team Member</h3>
-      <span class="when">Oct 2026 – Present</span>
-      <span class="where">Raising Cane's · Tupelo, MS</span>
-      <ul>
-        <li>Hired as a cashier and quickly trusted with more responsibility, often running an entire station alone during busy shifts.</li>
-        <li>Maintain and clean equipment, complete closing duties, and train new hires on procedures and safety standards.</li>
-      </ul>
+  <a class="scroll-cue" href="#experience" aria-label="Scroll down"><i></i>Scroll</a>
+</header>
+
+<!-- ============ STATS ============ -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat reveal"><b class="grad" data-count="2" data-suffix="+">2+</b><span>Years of HVAC experience</span></div>
+    <div class="stat reveal" style="--d:.08s"><b class="grad" data-count="5">5</b><span>Jobs &amp; internships</span></div>
+    <div class="stat reveal" style="--d:.16s"><b class="grad" data-count="2">2</b><span>Programming languages</span></div>
+    <div class="stat reveal" style="--d:.24s"><b class="grad">CPR</b><span>First Aid · CPR · AED certified</span></div>
+  </div>
+</div>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="tape tape-back">
+    <div class="track reverse">
+      <span>C++</span><span>JavaScript</span><span>Robot Programming</span><span>Visual Studio</span><span>Customer Service</span><span>Inventory</span><span>Training New Hires</span><span>First Aid / CPR / AED</span>
+      <span>C++</span><span>JavaScript</span><span>Robot Programming</span><span>Visual Studio</span><span>Customer Service</span><span>Inventory</span><span>Training New Hires</span><span>First Aid / CPR / AED</span>
     </div>
-
-    <div class="job">
-      <h3>ITIRE Intern</h3>
-      <span class="when">Jun 2026 – Jul 2026</span>
-      <span class="where">Yokohama Tire · West Point, MS</span>
-      <ul>
-        <li>Worked with interns, managers and crew members to complete team goals in a tire manufacturing plant.</li>
-        <li>Delivered presentations to company leaders, team leads and supervisors.</li>
-      </ul>
+  </div>
+  <div class="tape tape-front">
+    <div class="track">
+      <span>HVAC Install &amp; Repair</span><span>Ductwork</span><span>Electrical Troubleshooting</span><span>Appliance Repair</span><span>Roofing</span><span>Hand &amp; Power Tools</span><span>Job-Site Safety</span><span>Crew Leadership</span>
+      <span>HVAC Install &amp; Repair</span><span>Ductwork</span><span>Electrical Troubleshooting</span><span>Appliance Repair</span><span>Roofing</span><span>Hand &amp; Power Tools</span><span>Job-Site Safety</span><span>Crew Leadership</span>
     </div>
+  </div>
+</div>
 
-    <div class="job">
-      <h3>Crew Worker</h3>
-      <span class="when">May 2026 – Jun 2026</span>
-      <span class="where">Southern Pool and Spa · Houston, MS</span>
-      <ul>
-        <li>Built, restored and maintained pools using hand and power tools.</li>
-        <li>Helped lead a crew and kept the job site safe.</li>
-      </ul>
-    </div>
+<main>
+  <!-- ============ 01 EXPERIENCE ============ -->
+  <section id="experience" class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">01 / Experience</div>
+          <h2>Where I've <span class="grad">worked.</span></h2>
+        </div>
+        <p class="sec-sub">Five roles across HVAC, manufacturing, construction and customer service.</p>
+      </div>
 
-    <div class="job">
-      <h3>Concessions Team Member</h3>
-      <span class="when">Aug 2024 – Jan 2025</span>
-      <span class="where">Ole Miss Concessions · Oxford, MS</span>
-      <ul>
-        <li>Served customers, handled payments and resolved issues during high-volume game days.</li>
-        <li>Tracked inventory and kept products stocked and organized.</li>
-      </ul>
+      <div class="timeline" id="timeline">
+        <div class="tl-line" aria-hidden="true"><div class="tl-fill"></div></div>
+
+        <article class="tl-item reveal">
+          <div class="tl-date">May 2024 – Present<br><span class="now"><i></i>Now</span></div>
+          <div class="tl-node" aria-hidden="true"></div>
+          <div class="tl-card card spot">
+            <div class="tl-top"><h3>HVAC Technician Apprentice</h3><span class="type">Part-Time</span></div>
+            <p class="tl-org">Barry Cole Electric and Refrigeration <span>· Maben, MS</span></p>
+            <ul>
+              <li>Install and repair ductwork, air conditioning units and household appliances on residential and service jobs.</li>
+              <li>Use a wide range of hand and power tools while following safety procedures and keeping work areas organized.</li>
+              <li>Work part-time year-round, with extended hours during school breaks.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-date">Oct 2026 – Present<br><span class="now"><i></i>Now</span></div>
+          <div class="tl-node" aria-hidden="true"></div>
+          <div class="tl-card card spot">
+            <div class="tl-top"><h3>Team Member</h3></div>
+            <p class="tl-org">Raising Cane's <span>· Tupelo, MS</span></p>
+            <ul>
+              <li>Hired as a cashier and quickly trusted with more responsibility, often running an entire station alone during busy shifts.</li>
+              <li>Maintain and clean equipment, complete closing duties, and train new hires on procedures and safety standards.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-date">Jun 2026 – Jul 2026</div>
+          <div class="tl-node" aria-hidden="true"></div>
+          <div class="tl-card card spot">
+            <div class="tl-top"><h3>ITIRE Intern</h3><span class="type">Internship</span></div>
+            <p class="tl-org">Yokohama Tire <span>· West Point, MS</span></p>
+            <ul>
+              <li>Worked with interns, managers and crew members to complete team goals in a tire manufacturing plant.</li>
+              <li>Programmed robots in a hands-on training class.</li>
+              <li>Delivered presentations to company leaders, team leads and supervisors.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-date">May 2026 – Jun 2026</div>
+          <div class="tl-node" aria-hidden="true"></div>
+          <div class="tl-card card spot">
+            <div class="tl-top"><h3>Crew Worker</h3></div>
+            <p class="tl-org">Southern Pool and Spa <span>· Houston, MS</span></p>
+            <ul>
+              <li>Built, restored and maintained pools using hand and power tools.</li>
+              <li>Helped lead a crew and kept the job site safe.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-date">Aug 2024 – Jan 2025</div>
+          <div class="tl-node" aria-hidden="true"></div>
+          <div class="tl-card card spot">
+            <div class="tl-top"><h3>Concessions Team Member</h3></div>
+            <p class="tl-org">Ole Miss Concessions <span>· Oxford, MS</span></p>
+            <ul>
+              <li>Served customers, handled payments and resolved issues during high-volume game days.</li>
+              <li>Tracked inventory and kept products stocked and organized.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div class="card">
-        <h3>Hands-On &amp; Technical</h3>
-        <div class="tags">
-          <span class="tag">HVAC install &amp; repair</span>
-          <span class="tag">Appliance repair</span>
-          <span class="tag">Ductwork</span>
-          <span class="tag">Basic electrical</span>
-          <span class="tag">Hand &amp; power tools</span>
-          <span class="tag">Pool construction</span>
-          <span class="tag">Equipment upkeep</span>
+  <!-- ============ 02 WORK IN ACTION ============ -->
+  <section id="work" class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">02 / Work in Action</div>
+          <h2>See the work, <span class="grad">not just the resume.</span></h2>
         </div>
+        <p class="sec-sub">Photos from real jobs I've worked on. Tap any photo to see it full size.</p>
       </div>
-      <div class="card">
-        <h3>Customer Service</h3>
-        <div class="tags">
-          <span class="tag">Helping customers</span>
-          <span class="tag">Cash handling</span>
-          <span class="tag">Inventory tracking</span>
-          <span class="tag">Restocking</span>
-          <span class="tag">Organization</span>
+
+      <div class="cases">
+        <article class="case reveal">
+          <div class="case-text">
+            <div class="case-num" aria-hidden="true">01</div>
+            <span class="label"><svg class="ic"><use href="#i-wrench"/></svg> HVAC Repair</span>
+            <h3>Leaking Ceiling: Drain Pan Replacement</h3>
+            <p>
+              Water was leaking through a homeowner's ceiling. We traced it to a rusted-out drain pan under the air handler
+              in the attic. We replaced the drain pan, leveled it so condensation drains the way it should, and then
+              repaired the damaged ceiling.
+            </p>
+            <ul class="pills"><li>Leak diagnosis</li><li>Drain pan replacement</li><li>Leveling</li><li>Ceiling repair</li></ul>
+          </div>
+          <div class="mosaic m-6" data-gallery>
+            <button class="tile" data-zoom data-caption="The leak: water damage coming through the ceiling"><img src="images/leak-ceiling-1.jpg" alt="Water-damaged ceiling from an HVAC leak" loading="lazy"></button>
+            <button class="tile" data-zoom data-caption="Working in the attic on the air handler"><img src="images/hvac-1.jpg" alt="Working on an air handler in an attic" loading="lazy"></button>
+            <button class="tile" data-zoom data-caption="Replacing and leveling the drain pan"><img src="images/hvac-3.jpg" alt="Working on a drain pan in an attic" loading="lazy"></button>
+            <button class="tile" data-zoom data-caption="The air handler in the attic"><img src="images/hvac-2.jpg" alt="Air handler in an attic" loading="lazy"></button>
+            <button class="tile" data-zoom data-caption="Tools and setup in the attic"><img src="images/hvac-4.jpg" alt="Tools laid out next to the air handler" loading="lazy"></button>
+            <button class="tile" data-zoom data-caption="Repairing the ceiling after the leak was fixed"><img src="images/leak-ceiling-2.jpg" alt="Repairing a ceiling" loading="lazy"></button>
+          </div>
+        </article>
+
+        <article class="case flip reveal">
+          <div class="case-text">
+            <div class="case-num" aria-hidden="true">02</div>
+            <span class="label"><svg class="ic solid"><use href="#i-bolt"/></svg> Electrical Troubleshooting</span>
+            <h3>Washer &amp; Dryer Not Working</h3>
+            <p>
+              A washer and dryer had both stopped working. Instead of assuming the appliances were the problem,
+              I checked the power side and traced it to a faulty breaker in the breaker box.
+            </p>
+            <ul class="pills"><li>Troubleshooting</li><li>Breaker panel</li><li>Appliances</li></ul>
+          </div>
+          <div class="mosaic m-1" data-gallery>
+            <button class="tile" data-zoom data-caption="Diagnosing the washer and dryer: the problem turned out to be a faulty breaker"><img src="images/breaker.jpg" alt="Troubleshooting a washer and dryer" loading="lazy"></button>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case-text">
+            <div class="case-num" aria-hidden="true">03</div>
+            <span class="label"><svg class="ic"><use href="#i-users"/></svg> Construction · Led the Job</span>
+            <h3>Shop Roof Repair</h3>
+            <p>
+              My grandpa's shop had two leaking sun roof panels. I recruited a friend who had no construction experience,
+              and with my guidance we pulled out both panels and replaced them with tin to stop the leak.
+            </p>
+            <ul class="pills"><li>Leadership</li><li>Teaching</li><li>Roofing</li><li>Leak repair</li></ul>
+          </div>
+          <div class="mosaic m-3" data-gallery>
+            <button class="tile" data-zoom data-caption="Leaking sun roof panels pulled out"><img src="images/roof-2.jpg" alt="Roof with sun roof panels removed" loading="lazy"></button>
+            <button class="tile" data-zoom data-caption="Up on my grandpa's shop roof"><img src="images/roof-1.jpg" alt="Metal shop roof" loading="lazy"></button>
+            <button class="tile" data-zoom data-caption="Replacing the sun roofs with tin"><img src="images/roof-3.jpg" alt="Roof opening being replaced with tin" loading="lazy"></button>
+          </div>
+        </article>
+
+        <article class="case flip reveal">
+          <div class="case-text">
+            <div class="case-num" aria-hidden="true">04</div>
+            <span class="label"><svg class="ic"><use href="#i-factory"/></svg> Manufacturing</span>
+            <h3>Yokohama Tire Internship</h3>
+            <p>
+              A summer inside a working tire manufacturing plant. I got my hands dirty on the plant floor, programmed
+              robots in a training class, worked alongside other interns and crew members, and presented to company leaders.
+            </p>
+            <ul class="pills"><li>Plant floor</li><li>Robot programming</li><li>Teamwork</li><li>Presenting</li></ul>
+          </div>
+          <div class="mosaic m-5" data-gallery>
+            <button class="tile" data-zoom data-caption="Getting down in the pit at the plant"><img src="images/yokohama-pit.jpg" alt="Braden climbing out of a pit in coveralls at the Yokohama plant" loading="lazy"></button>
+            <button class="tile" data-zoom data-caption="With fellow interns after a dirty job"><img src="images/yokohama-team.jpg" alt="Braden with fellow interns in coveralls" loading="lazy"></button>
+            <button class="tile" data-zoom data-caption="Programming a robot during a training class"><img src="images/yokohama-robot.jpg" alt="Tablet used to program an autonomous robot" loading="lazy"></button>
+            <button class="tile fit" data-zoom data-caption="On the plant floor at Yokohama Tire"><img src="images/yokohama-plant.jpg" alt="Braden in safety glasses at the Yokohama plant next to tire machinery" loading="lazy"></button>
+            <button class="tile" data-zoom data-caption="Meeting room where interns presented to company leaders"><img src="images/yokohama-meeting.jpg" alt="Yokohama meeting room set up for presentations" loading="lazy"></button>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case-text">
+            <div class="case-num" aria-hidden="true">05</div>
+            <span class="label"><svg class="ic"><use href="#i-code"/></svg> Programming &amp; Science</span>
+            <h3>In the Classroom</h3>
+            <p>
+              At ICC I'm learning C++ in Programming I, writing programs like a calculator that averages user input.
+              I also know JavaScript from two high school computer classes and from teaching myself.
+            </p>
+            <ul class="pills"><li>C++</li><li>JavaScript</li><li>Visual Studio</li><li>Chemistry lab</li></ul>
+          </div>
+          <div class="mosaic m-4" data-gallery>
+            <button class="tile" data-zoom data-caption="C++ homework in Visual Studio: a program that averages ten numbers"><img src="images/code-1.jpg" alt="C++ code on a laptop" loading="lazy"></button>
+            <button class="tile" data-zoom data-caption="Late-night coding session"><img src="images/code-2.jpg" alt="Laptop with code at night" loading="lazy"></button>
+            <button class="tile" data-zoom data-caption="Working on a programming assignment"><img src="images/code-3.jpg" alt="Laptop with code on a table" loading="lazy"></button>
+            <button class="tile" data-zoom data-caption="Chemistry lab"><img src="images/chem-lab.jpg" alt="Bunsen burner setup in a chemistry lab" loading="lazy"></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 SKILLS ============ -->
+  <section id="skills" class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">03 / Skills</div>
+          <h2>What I bring <span class="grad">to the job.</span></h2>
         </div>
+        <p class="sec-sub">From the attic to the classroom: tools, code and people skills.</p>
       </div>
-      <div class="card">
-        <h3>Work Habits</h3>
-        <div class="tags">
-          <span class="tag">Job-site safety</span>
-          <span class="tag">Training new hires</span>
-          <span class="tag">Crew leadership</span>
-          <span class="tag">Works independently</span>
-          <span class="tag">Presenting to leadership</span>
+
+      <div class="bento">
+        <div class="card spot b-wide reveal">
+          <div class="b-icon"><svg class="ic"><use href="#i-wrench"/></svg></div>
+          <h3>Hands-On &amp; Technical</h3>
+          <p>Two years in the field on residential HVAC and appliance jobs, plus construction and manufacturing work.</p>
+          <div class="tags">
+            <span class="tag">HVAC install &amp; repair</span><span class="tag">Appliance repair</span><span class="tag">Ductwork</span>
+            <span class="tag">Electrical troubleshooting</span><span class="tag">Hand &amp; power tools</span><span class="tag">Roofing</span>
+            <span class="tag">Pool construction</span><span class="tag">Equipment upkeep</span>
+          </div>
+        </div>
+        <div class="card spot reveal" style="--d:.08s">
+          <div class="b-icon"><svg class="ic"><use href="#i-code"/></svg></div>
+          <h3>Programming</h3>
+          <p>C++ at ICC, JavaScript from high school classes and teaching myself, and robot programming at Yokohama.</p>
+          <div class="tags"><span class="tag">C++</span><span class="tag">JavaScript</span><span class="tag">Robot programming</span><span class="tag">Visual Studio</span></div>
+        </div>
+        <div class="card spot reveal">
+          <div class="b-icon"><svg class="ic"><use href="#i-users"/></svg></div>
+          <h3>Customer Service</h3>
+          <p>Busy shifts at Raising Cane's and high-volume game days at Ole Miss.</p>
+          <div class="tags"><span class="tag">Helping customers</span><span class="tag">Cash handling</span><span class="tag">Inventory tracking</span><span class="tag">Restocking</span></div>
+        </div>
+        <div class="card spot b-wide reveal" style="--d:.08s">
+          <div class="b-icon"><svg class="ic"><use href="#i-shield"/></svg></div>
+          <h3>Work Habits</h3>
+          <p>Trusted to run a station alone, train new hires and help lead a crew, always with safety first.</p>
+          <div class="tags">
+            <span class="tag">Job-site safety</span><span class="tag">Training new hires</span><span class="tag">Crew leadership</span>
+            <span class="tag">Works independently</span><span class="tag">Presenting to leadership</span><span class="tag">Clear communication</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="education">
-    <h2>Education &amp; Certification</h2>
-    <div class="edu">
-      <div class="card">
-        <h3>Itawamba Community College</h3>
-        <p>Electrical Engineering · Current</p>
+  <!-- ============ 04 EDUCATION ============ -->
+  <section id="education" class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">04 / Education</div>
+          <h2>Always <span class="grad">learning.</span></h2>
+        </div>
       </div>
-      <div class="card">
-        <h3>Houston High School</h3>
-        <p>High School Diploma · 2026</p>
-      </div>
-      <div class="card">
-        <h3>American Red Cross</h3>
-        <p>First Aid / CPR / AED · 2026 – 2028</p>
+      <div class="edu">
+        <div class="card spot edu-card reveal">
+          <div class="b-icon"><svg class="ic"><use href="#i-cap"/></svg></div>
+          <span class="edu-when">Current</span>
+          <h3>Itawamba Community College</h3>
+          <p>Electrical Engineering · Fulton, MS</p>
+        </div>
+        <div class="card spot edu-card reveal" style="--d:.08s">
+          <div class="b-icon"><svg class="ic"><use href="#i-school"/></svg></div>
+          <span class="edu-when">2026</span>
+          <h3>Houston High School</h3>
+          <p>High School Diploma · Houston, MS</p>
+        </div>
+        <div class="card spot edu-card reveal" style="--d:.16s">
+          <div class="b-icon"><svg class="ic"><use href="#i-heart"/></svg></div>
+          <span class="edu-when">2026 – 2028</span>
+          <h3>American Red Cross</h3>
+          <p>First Aid / CPR / AED Certification</p>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- ============ 05 ABOUT ============ -->
+  <section id="about" class="sec">
+    <div class="wrap about">
+      <div class="polaroids reveal" data-gallery>
+        <button class="polaroid p1" data-zoom data-caption="Braden Moore"><img src="images/about.jpg" alt="Braden Moore sitting outdoors" loading="lazy"><span>class of '26</span></button>
+        <button class="polaroid p2" data-zoom data-caption="Game day at Mississippi State"><img src="images/msu.jpg" alt="Braden at a Mississippi State football game" loading="lazy"><span>hail state!</span></button>
+      </div>
+      <div class="about-text reveal" style="--d:.1s">
+        <div class="kicker">05 / About Me</div>
+        <h2>Off the <span class="grad">clock.</span></h2>
+        <p>
+          I'm from Houston, Mississippi, and I like hands-on work: figuring out what's wrong and fixing it.
+          That's what I do in HVAC, and it's why I'm studying Electrical Engineering at ICC.
+        </p>
+        <p>
+          Outside of work and class, I'm a proud ICC student and a big Mississippi State fan. I also love hunting
+          and spending time outdoors.
+        </p>
+        <ul class="pills">
+          <li>Mississippi State fan</li><li>Proud ICC student</li><li>Hunting &amp; the outdoors</li><li>Houston, MS</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
   <section id="contact" class="contact">
-    <h2>Let's talk</h2>
-    <p>Available evenings and weekends around my class schedule, and open to discussing more hours.</p>
-    <div class="buttons">
-      <a class="btn primary" href="mailto:braden.moore008@gmail.com">braden.moore008@gmail.com</a>
-      <a class="btn" href="resume.pdf" target="_blank">Resume (PDF)</a>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="contact-glow" aria-hidden="true"></div>
+    <div class="wrap reveal">
+      <div class="kicker">06 / Contact</div>
+      <h2>Let's work <span class="grad">together.</span></h2>
+      <p>Available evenings and weekends around my class schedule, and open to discussing more hours.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="mailto:braden.moore008@gmail.com"><svg class="ic"><use href="#i-mail"/></svg> Email me</a>
+        <button class="btn" id="copy-email" type="button" data-email="braden.moore008@gmail.com"><svg class="ic"><use href="#i-copy"/></svg> <span>Copy email</span></button>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-download"/></svg> Resume</a>
+      </div>
+      <p class="email-line">braden.moore008@gmail.com</p>
     </div>
   </section>
 </main>
 
-<footer>© 2026 Braden Moore</footer>
+<footer>
+  <span>© 2026 Braden Moore</span>
+  <span class="mono">Fulton, MS</span>
+  <a href="#top">Back to top <svg class="ic"><use href="#i-up"/></svg></a>
+</footer>
 
+<!-- ============ LIGHTBOX ============ -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-btn lb-close" type="button" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous photo"><svg class="ic"><use href="#i-left"/></svg></button>
+  <figure class="lb-fig">
+    <img id="lb-img" src="data:," alt="">
+    <figcaption><span id="lb-cap"></span><span id="lb-count"></span></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" type="button" aria-label="Next photo"><svg class="ic"><use href="#i-right"/></svg></button>
+</div>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- scroll progress + timeline current ---- */
+  const bar = $('.progress');
+  const tl = $('#timeline');
+  const items = tl ? $$('.tl-item', tl) : [];
+  const onScroll = () => {
+    const h = document.documentElement;
+    bar.style.setProperty('--p', (h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1)).toFixed(4));
+    if (tl) {
+      const line = innerHeight * 0.55;
+      const r = tl.getBoundingClientRect();
+      tl.style.setProperty('--fill', Math.min(1, Math.max(0, (line - r.top) / r.height)).toFixed(4));
+      items.forEach(it => it.classList.toggle('lit', it.getBoundingClientRect().top + 34 < line));
+    }
+  };
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); }
+  }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---- reveal on scroll ---- */
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  /* ---- typewriter ---- */
+  const roles = ['Electrical Engineering Student', 'HVAC Technician Apprentice', 'Hands-On Problem Solver', 'C++ & JavaScript Coder'];
+  const typed = $('#typed');
+  if (typed && !reduce) {
+    let r = 0, i = roles[0].length, del = true;
+    const tick = () => {
+      const word = roles[r];
+      i += del ? -1 : 1;
+      typed.textContent = word.slice(0, i);
+      let wait = del ? 32 : 65;
+      if (!del && i === word.length) { del = true; wait = 1900; }
+      else if (del && i === 0) { del = false; r = (r + 1) % roles.length; wait = 380; }
+      setTimeout(tick, wait);
+    };
+    setTimeout(tick, 2400);
+  }
+
+  /* ---- count-up stats ---- */
+  const counters = $$('[data-count]');
+  if (!reduce) {
+    const cio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, to = +el.dataset.count, suf = el.dataset.suffix || '';
+      cio.unobserve(el);
+      const t0 = performance.now(), dur = 1300;
+      const step = t => {
+        const k = Math.min(1, (t - t0) / dur);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + suf;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }), { threshold: 0.6 });
+    counters.forEach(el => { el.textContent = '0' + (el.dataset.suffix || ''); cio.observe(el); });
+  }
+
+  /* ---- spotlight cards + hero glow ---- */
+  $$('.spot').forEach(el => el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--x', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+  }));
+  const hero = $('.hero');
+  if (hero && matchMedia('(pointer: fine)').matches) hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+
+  /* ---- nav: active section + mobile menu ---- */
+  const links = $$('.nav-links a, .mobile-menu a');
+  const sio = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['experience', 'work', 'skills', 'education', 'about', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) sio.observe(s); });
+  const nav = $('.nav'), menuBtn = $('.menu-btn');
+  menuBtn.addEventListener('click', () => menuBtn.setAttribute('aria-expanded', nav.classList.toggle('open')));
+  $$('.mobile-menu a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }));
+
+  /* ---- copy email ---- */
+  const copyBtn = $('#copy-email');
+  if (copyBtn) copyBtn.addEventListener('click', async () => {
+    const lbl = copyBtn.querySelector('span');
+    try { await navigator.clipboard.writeText(copyBtn.dataset.email); lbl.textContent = 'Copied!'; }
+    catch (err) { lbl.textContent = copyBtn.dataset.email; }
+    setTimeout(() => { lbl.textContent = 'Copy email'; }, 2200);
+  });
+
+  /* ---- lightbox ---- */
+  const lb = $('#lb'), lbImg = $('#lb-img'), lbCap = $('#lb-cap'), lbCount = $('#lb-count');
+  let group = [], idx = 0, lastFocus = null;
+  const show = i => {
+    idx = (i + group.length) % group.length;
+    const t = group[idx], im = t.querySelector('img');
+    lbImg.src = im.currentSrc || im.src;
+    lbImg.alt = im.alt;
+    lbCap.textContent = t.dataset.caption || im.alt || '';
+    lbCount.textContent = group.length > 1 ? (idx + 1) + ' / ' + group.length : '';
+    lb.classList.toggle('single', group.length < 2);
+  };
+  const open = t => {
+    group = $$('[data-zoom]', t.closest('[data-gallery]'));
+    lastFocus = t;
+    show(group.indexOf(t));
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    $('.lb-close').focus({ preventScroll: true });
+  };
+  const close = () => {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  };
+  $$('[data-zoom]').forEach(t => {
+    t.addEventListener('click', () => open(t));
+    if (t.classList.contains('tile')) t.insertAdjacentHTML('beforeend', '<span class="zoom" aria-hidden="true"><svg class="ic"><use href="#i-expand"/></svg></span>');
+  });
+  $('.lb-close').addEventListener('click', close);
+  $('.lb-prev').addEventListener('click', e => { e.stopPropagation(); show(idx - 1); });
+  $('.lb-next').addEventListener('click', e => { e.stopPropagation(); show(idx + 1); });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-fig')) close(); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  let sx = null;
+  lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50 && group.length > 1) show(idx + (dx < 0 ? 1 : -1));
+    sx = null;
+  });
+})();
+</script>
 </body>
 </html>
