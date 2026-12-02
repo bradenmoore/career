@@ -130,7 +130,7 @@
             mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 25%, transparent 100%);
   }
   .spot-bg { position: absolute; inset: 0; background: radial-gradient(560px circle at var(--mx, 72%) var(--my, 35%), rgba(255,190,50,.11), transparent 60%); }
-  .blob { position: absolute; border-radius: 50%; filter: blur(70px); }
+  .blob { position: absolute; border-radius: 50%; }
   .blob.b1 { width: 560px; height: 560px; right: -140px; top: -120px; background: radial-gradient(circle, rgba(255,170,30,.30), transparent 65%); }
   .blob.b2 { width: 480px; height: 480px; left: -180px; bottom: -200px; background: radial-gradient(circle, rgba(255,110,20,.20), transparent 65%); }
   .circuit {
@@ -507,6 +507,18 @@
     .lb-prev { left: calc(50% - 62px); } .lb-next { right: calc(50% - 62px); }
   }
 
+  /* ============ PERFORMANCE ============ */
+  .paused, .paused * { animation-play-state: paused !important; }
+  @media (max-width: 760px), (pointer: coarse) {
+    body::after { display: none; }
+    .glow-g { filter: none; }
+    .frame, .frame::before { animation: none; }
+    .frame::before { filter: blur(20px); opacity: .4; }
+    .chip { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(19,22,27,.94); }
+    .nav-inner, .mobile-menu { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(18,20,25,.94); }
+    .zoom { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(10,11,14,.75); }
+  }
+
   /* ============ REDUCED MOTION ============ */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
@@ -598,7 +610,7 @@
         <circle class="pad" cx="140" cy="280" r="5"/>
         <circle class="pad" cx="720" cy="800" r="5"/>
       </g>
-      <g filter="url(#glow)">
+      <g class="glow-g" filter="url(#glow)">
         <path class="pulse" pathLength="100" d="M0 170H250l40 40h230" style="animation-duration:5.5s"/>
         <path class="pulse" pathLength="100" d="M1440 130H1160l-40 40H980" style="animation-duration:6.5s;animation-delay:-2s"/>
         <path class="pulse" pathLength="100" d="M0 690H190l50-50h200" style="animation-duration:6s;animation-delay:-4s"/>
@@ -1029,6 +1041,10 @@
   }, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
+
+  /* ---- pause looping animations while they're off screen ---- */
+  const pio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
+  [$('.hero'), $('.marquee')].forEach(el => { if (el) pio.observe(el); });
 
   /* ---- reveal on scroll ---- */
   const io = new IntersectionObserver(entries => entries.forEach(e => {
